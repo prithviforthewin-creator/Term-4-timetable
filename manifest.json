@@ -1,7 +1,7 @@
 {
-  "name": "IIM Indore · Term 4 Timetable",
-  "short_name": "T4 Timetable",
-  "description": "Personalized Term-4 schedule, course outlines, and timetable alerts for IIM Indore PGP 2025-27.",
+  "name": "IIM Indore · Term 6 Timetable",
+  "short_name": "T6 Timetable",
+  "description": "Personalized Term-6 schedule, attendance tracker, and timetable alerts for IIM Indore PGP 2025-27.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

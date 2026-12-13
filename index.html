@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IIM Indore · Term 5 Schedule</title>
+<title>IIM Indore · Term 6 Schedule</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2f6e4f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="T5 Timetable">
+<meta name="apple-mobile-web-app-title" content="T6 Timetable">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
@@ -47,9 +47,6 @@
     --exam-wash:#2c1714;
     --free:#4f8a6f;
     --free-wash:#16291f;
-
-    --gold:#c9a227;            /* trek-week accent — distinct from the amber quiz color */
-    --gold-wash:#2b2410;
 
     --radius-sm:6px;
     --radius:10px;
@@ -88,9 +85,6 @@
     --exam-wash:#f4ded8;
     --free:#2f6e4f;
     --free-wash:#e1ecdf;
-
-    --gold:#93721a;
-    --gold-wash:#f4ecd2;
 
     --shadow-card:0 1px 2px rgba(40,35,20,.08);
     --shadow-pop:0 14px 32px rgba(40,35,20,.14);
@@ -201,16 +195,6 @@
   }
   .topbar-brand::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;transition:background-color .3s ease}
 
-  /* Trek week — a restrained gold accent, on only while the logged-in
-     student is a HOP subscriber AND currently viewing a date inside the
-     trek window. Deliberately does NOT extend to the VHMF/ELDM
-     field-visit path, which stays in its plain informational styling. */
-  body.trek-mode .topbar{border-top-color:var(--gold)}
-  body.trek-mode .topbar-brand{color:var(--gold)}
-  body.trek-mode .topbar-brand::before{background:var(--gold)}
-  body.trek-mode #tab-today{
-    background:linear-gradient(180deg, var(--gold-wash), transparent 260px);
-  }
   .user-pill{
     background:var(--surface-2);border:1px solid var(--border);border-radius:20px;
     padding:.35rem .85rem;font-size:12px;color:var(--ink-muted);font-family:var(--font-body);
@@ -575,10 +559,9 @@
   .attendance-card-unmarked{margin-top:.5rem;font-size:11.5px;color:var(--quiz);font-weight:500}
 
   /* ════════════════════════════════════════════════════════════
-     HOP / BLOCK COURSE (zero-session) — trek card on Today + status
-     card in Attendance. No buffer bar: it's one present/absent mark
-     for the whole block, styled to read as distinct from per-session
-     class cards. Uses the same tokens as everything else — no new hex.
+     FIELD-VISIT NOTICE CARD — T-6 uses only the .is-info variant (the
+     VHMF Udaipur visit, 2–4 Feb). Base .block-card styles kept as-is so
+     a future block course can reuse them. Same tokens, no new hex.
   ════════════════════════════════════════════════════════════ */
   .block-card{
     background:var(--surface);border:1px solid var(--accent);border-left:3px solid var(--accent);
@@ -599,12 +582,12 @@
   .block-note{font-size:11.5px;color:var(--ink-muted);margin-top:.6rem;line-height:1.45}
   .block-locked-note{font-size:11.5px;color:var(--ink-faint);margin-top:.6rem;font-family:var(--font-mono)}
   .block-attend-row{display:flex;gap:.5rem;margin-top:.7rem}
-  /* Informational-only variant (VHMF/ELDM field-visit notices) — dashed
+  /* Informational-only variant (VHMF field-visit notice) — dashed
      border signals "heads up", not "tap to act on", since there's no
      attendance button here. */
   .block-card.is-info{border-style:dashed}
 
-  /* Playful landing cue for the trek/field-visit window — plays each time
+  /* Playful landing cue for field-visit / zero-class banners — plays each time
      the card(s) render, e.g. every Prev/Next step through that stretch of
      the calendar. Uses only existing tokens, no new hex. */
   @keyframes trekBannerIn{
@@ -644,7 +627,7 @@
   </div>
   <div class="login-card">
     <div class="iim-mark">IIM Indore · PGP 2025–27</div>
-    <h1>Term 5 Schedule</h1>
+    <h1>Term 6 Schedule</h1>
     <p>Enter your IIM email or roll number to see your personal timetable.</p>
 
     <div class="error-msg" id="kicked-msg" style="display:none">You were signed out because this account was logged in on another device.</div>
@@ -706,7 +689,7 @@
 <div id="app">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="topbar-brand">IIM Indore · T5</div>
+      <div class="topbar-brand">IIM Indore · T6</div>
       <div class="user-pill" id="user-pill">—</div>
     </div>
     <div class="topbar-right">
@@ -754,7 +737,7 @@
   <div id="tab-term" class="content" style="display:none">
     <div class="jump-to-date-row">
       <label class="finder-label" for="term-jump-date">Jump to date</label>
-      <input type="date" id="term-jump-date" min="2026-09-16" max="2026-11-01" onchange="jumpTermToDate(this.value)">
+      <input type="date" id="term-jump-date" min="2026-12-15" max="2027-03-12" onchange="jumpTermToDate(this.value)">
     </div>
     <div class="search-bar">
       <span class="search-icon">🔍</span>
@@ -777,7 +760,7 @@
   <div id="tab-finder" class="content" style="display:none">
     <div class="finder-date-row">
       <label class="finder-label">Pick a date</label>
-      <input type="date" id="finder-date" min="2026-09-16" max="2026-11-01" onchange="renderFinder()">
+      <input type="date" id="finder-date" min="2026-12-15" max="2027-03-12" onchange="renderFinder()">
     </div>
 
     <div class="finder-people-section">
@@ -883,82 +866,72 @@ const SLOTS = [
   {key:"s9",label:"Slot 9",time:"10:15 – 11:30 pm"},
 ];
 
-// Rebuilt for Term 5 — every code + full name straight from the T-5
-// Course List tab. HOP/VHMF/ELDM (zero-session block courses) are in
-// here too so their full names show on the block cards.
+// Rebuilt for Term 6 — all 34 codes + full names straight from the T-6
+// Course List tab. Keys are UPPER-CASED to match the grid cells ("COND A 1",
+// "INTM B 2", "MARKA A 3", "LEOP 1") even where the course list / Course
+// Matrix writes them mixed-case (ConD, IntM, MarkA, LeOp). Always read this
+// through courseName(), never COURSE_NAMES[...] directly — that's what
+// makes the lookup case-proof.
 const COURSE_NAMES = {
-  "CCMT":"Corporate Communication And Media Training",
-  "GPP":"Games People Play: Communication In High-Stakes Situations",
-  "CIED":"Contemporary Issues In Economic Development",
-  "CCIT":"Cryptos, Central Bank And Inflation Targeting",
-  "ESIndia":"Economic Survey Of India",
-  "EBS":"Economics Of Business Strategy",
-  "EPP":"Economics Of Public Policy",
-  "IBH":"Indian Business History",
-  "MDT":"Management Of Direct Taxes",
-  "CFIP":"Corporate Finance In Practice",
-  "CFFA":"Corporate Frauds And Forensic Accounting",
-  "FMV":"Financial Modeling And Valuation",
-  "FSP":"Financing And Structuring Projects",
-  "FIS":"Fixed Income Securities",
-  "PFWM":"Personal Finance & Wealth Management",
-  "SFCM":"Sustainable Finance And Carbon Markets",
-  "SLRI":"Sustainable Leadership And Responsibility To Investors",
-  "CG":"Corporate Governance",
-  "CSO":"Culture, Society And Organization",
-  "IOP":"Insider Outsider Perspectives: Understanding Other Cultures (Iop)",
-  "LMW":"Leading In A Multipolar World",
-  "NWB":"Nature And Well-Being",
-  "PBPW":"Politics And Business In A Polycrisis World",
-  "TAW":"Thriving At Work",
-  "ATPM":"Ai & Technology Product Management",
-  "DV":"Data Visualisation",
-  "MBA":"Metaverse For Business Applications",
-  "CRM":"Customer Relationship Management",
+  "AO":"Applied Optimization",
+  "BFSI":"Banking Financial Services and Insurance Laws",
+  "BLISS":"Behavioural and Leadership Insights from Sanskrit Scriptures",
+  "CCM":"Crisis Communication and Management",
+  "CLTC":"Communication and Leadership Through Cinema",
+  "COND":"Contemporary Debates",
+  "DMB2B":"Digital Marketing in B2B",
+  "DPM":"Digital Product Management",
+  "DPS":"Digital Platform Systems",
+  "EATM":"Enterprise AI Transformation Model: From Pilots to Value",
+  "EBS":"Economics of Business Strategy",
+  "EIM":"Evangelistic and Influencer Marketing",
+  "ETC":"Emerging Technologies and Consciousness",
+  "FABD":"Financial Analysis for Business Decisions",
+  "FIND":"Financial Insights from Narratives and Disclosures",
+  "FRA":"Financial Risk Analytics",
+  "GME":"Case Studies on Global Macroeconomic Events",
+  "IKS":"Indian Knowledge Systems for Contemporary Management",
+  "INTM":"International Marketing",
+  "LEOP":"Lean Operations",
+  "MAM":"Mithila Art for Managers",
+  "MARKA":"Marketing Analytics",
+  "MIT":"Management of Indirect Taxes",
+  "MMLPC":"Management and Marketing Lessons in Political Campaigns",
+  "MSM":"Marketing for Sustainable Marketplaces",
+  "PFSA":"Policy Failure, Success and Adaptation",
+  "SLDT":"Services Led Digital Transformation",
+  "SRIB":"Viksit Bharat: Strategies for the Resurgent India Brand",
+  "SSP":"Strategic Sourcing and Procurement",
+  "STC":"Strategy Through Cinema",
+  "UCE":"Understanding the Creator Economy",
+  "UDP":"Understanding Power",
   "VHMF":"Vintage and Heritage Marketing in Field Visit Settings",
-  "ELDM":"Experiential Lessons In Destination Marketing",
-  "IMC":"Integrated Marketing Communications",
-  "MMM":"Man and Machine: Managing Human–AI Collaborations",
-  "MN":"Marketing Narratives",
-  "MSG":"Marketing Strategies Through Games",
-  "Social":"Social Marketing",
-  "Sport":"Sports Marketing",
-  "AFM":"Agile For Managers",
-  "MLVW":"Managing And Leading In Vuca World",
-  "SBN":"Strategic Business Negotiation",
-  "BS":"Behavioral Strategy",
-  "GS":"Growth Strategy",
-  "HOP":"Himalayan Outbound Program",
-  "MPPP":"Managing Public Private Partnerships",
-  "MACR":"Mergers, Acquisitions And Corporate Restructuring",
-  "SES":"Sports and Entertainment Strategy: Frameworks and Deals",
-  "SA":"Strategic Alliance",
-  "SS":"Strategy Simulation",};
-
-// ─── ZERO-SESSION / BLOCK COURSES ────────────────────────────
-// Courses with no rows in the timetable grid — marked once, present or
-// absent, for the whole block rather than per session. Kept in lockstep
-// with ZERO_SESSION_COURSES on the backend. HOP is the only one with a
-// live marking window this term; VHMF/ELDM are listed so their full
-// names resolve and so they're recognised as block (not per-session)
-// courses, but they get no trek-style banner yet.
-const BLOCK_COURSES = ["HOP", "VHMF", "ELDM"];
-
-// Per-block display + marking window. "start"/"end" bound the trek on the
-// Today tab (banner shows only within this range); "markFrom" is the first
-// day marking is allowed — enforced on the backend too, this is just so
-// the buttons don't look tappable before then. Dates are inclusive,
-// "yyyy-MM-dd", IST.
-const BLOCK_WINDOWS = {
-  "HOP": { start: "2026-10-24", end: "2026-11-01", markFrom: "2026-10-24",
-           label: "24 Oct – 1 Nov", blurb: "7-day Himalayan trek" },
+  "YOGA":"The Art and Science of Yoga",
 };
+
+function courseName(code) {
+  return code ? (COURSE_NAMES[String(code).trim().toUpperCase()] || '') : '';
+}
+
+// ─── FIELD VISITS ─────────────────────────────────────────────
+// T-6 has no block course with a present/absent marking flow (T-5's HOP is
+// gone). VHMF is a normal course with 8 numbered sessions, PLUS a 2–4 Feb
+// Udaipur field visit that the grid writes as a descriptive cell —
+// "VHMF Course's field Visit (Udaipur)" — sitting in a 10:30 slot column.
+// That cell is NOT a timed class: it never renders as a slot card, never
+// counts toward attendance, and instead shows as a no-time info notice on
+// the days the grid lists it. Detection is by the "field visit" wording,
+// so VHMF's real "VHMF 1" … "VHMF 20" sessions are untouched.
+const FIELD_VISIT_COURSES = ["VHMF"];
+
+function isFieldVisitCell(cell) {
+  return !!cell && /field\s*visit/i.test(cell);
+}
 
 // ─── SPECIAL "ZERO CLASSES" BANNER ────────────────────────────
 // A small personal touch for a specific handful of accounts — when their
-// Today tab has no classes, they get an extra golden banner (same
-// restrained gold as trek week, reusing .trek-banner) above the usual
-// empty-state message. Matched by roll number where known, by email
+// Today tab has no classes, they get an extra banner (reusing
+// .trek-banner) above the usual empty-state message. Matched by roll number where known, by email
 // otherwise (kept lowercase — currentUser.email always is). Add someone
 // new by adding one line to whichever array fits what you have for them.
 const ZERO_CLASS_BANNER_ROLLS = [
@@ -993,7 +966,7 @@ let currentToken = null; // this device's saved auth token for currentUser, if a
 // → allowed-absence count), loaded with the rest of the timetable data.
 // myAttendance.records is per-student and only loaded once signed in.
 let COURSE_BUFFERS = {};
-let myAttendance = { records: {} }; // "date|slotKey|CODE" -> "present" | "absent"; block: "BLOCK|CODE" -> ...
+let myAttendance = { records: {} }; // "date|slotKey|CODE" -> "present" | "absent" (T-5 "BLOCK|HOP" keys may still sit in here, unused)
 let attendanceBannerDismissed = false; // resets every page load — by design, see updateAttendanceBanner()
 
 // Bumped any time TT/STUDENTS/COURSE_BUFFERS or myAttendance.records actually
@@ -1002,52 +975,39 @@ let attendanceBannerDismissed = false; // resets every page load — by design, 
 // previously they rebuilt unconditionally on every single tap.
 let dataVersion = 0;
 
-// Term 5 begins 16 Sep 2026 for the whole batch — the shared floor for
-// "today" and every date picker. There is deliberately NO shared upper
-// bound: each person's usable range ends at their OWN last item, computed
-// per-login in userTermEnd (see computeUserTermEnd). TERM_START stays a
-// constant because it's genuinely batch-wide; the end is not.
-const TERM_START = new Date('2026-09-16');
+// Term 6 begins 15 Dec 2026 for the whole batch (registration + first
+// classes) — the shared floor for "today" and every date picker. There is
+// deliberately NO shared upper bound: each person's usable range ends at
+// their OWN last item, computed per-login in userTermEnd (see
+// computeUserTermEnd). TERM_START stays a constant because it's genuinely
+// batch-wide; the end is not.
+const TERM_START = new Date('2026-12-15');
 
 // Filled in at login by computeUserTermEnd(). Until then (e.g. on the
 // login screen itself) getTermTodayDate falls back to just clamping the
 // lower bound, which is all that matters pre-login.
 let userTermEnd = null;
 
-// The latest date this specific student cares about: the max of their
-// last scheduled session (class/quiz/exam) and — only if they subscribe
-// to a block course — that block's end date. This is what the "hard-stop"
-// range is built from, so a person can navigate right up to their final
-// item and no further. Recomputed at each login (courses can differ).
+// The latest date this specific student cares about: their last scheduled
+// session (class/quiz/exam) or their last field-visit day, whichever is
+// later. This is what the "hard-stop" range is built from, so a person can
+// navigate right up to their final item and no further. Recomputed at each
+// login (courses can differ).
 function computeUserTermEnd() {
   let latest = new Date(TERM_START); // never earlier than term start
 
   if (TT && currentUser) {
-    const myFieldVisitCodes = getUserBlockCourses().filter(c => c !== 'HOP');
+    const myFieldVisitCodes = getUserFieldVisitCourses();
     for (const dateStr of Object.keys(TT)) {
       // A day counts if the user has a regular session on it, OR — since
-      // getUserSessions() now excludes block/field-visit rows entirely —
-      // if it's a day the grid lists one of their own VHMF/ELDM field
-      // visits. Without that second check, a field-visit day that falls
-      // after every other date on the calendar would be unreachable.
+      // getUserSessions() excludes field-visit cells — if the grid lists
+      // one of their own field visits that day. Without that second check,
+      // a field-visit day after every other date would be unreachable.
       const hasRegular = getUserSessions(dateStr).length > 0;
       const hasFieldVisit = myFieldVisitCodes.some(code => !!getFieldVisitSessionForDate(code, dateStr));
       if (!hasRegular && !hasFieldVisit) continue;
       const d = new Date(dateStr + 'T00:00:00');
       if (d > latest) latest = d;
-    }
-  }
-
-  // HOP has a fixed date range (unlike VHMF/ELDM, which are handled purely
-  // from real grid data above), so its end date has to be folded in
-  // explicitly — otherwise a HOP student's range would stop at their last
-  // regular class and they could never reach the trek week.
-  if (currentUser) {
-    const myCodes = new Set((currentUser.courses || [])
-      .map(c => c.replace(/-([A-Z])$/i, '').toUpperCase()));
-    if (myCodes.has('HOP') && BLOCK_WINDOWS['HOP'] && BLOCK_WINDOWS['HOP'].end) {
-      const endD = new Date(BLOCK_WINDOWS['HOP'].end + 'T00:00:00');
-      if (endD > latest) latest = endD;
     }
   }
 
@@ -1100,20 +1060,37 @@ function showToast(msg, isError) {
 // again if something actually changed. First-ever visit on a device has
 // no cache yet, so it falls back to the old wait-for-fetch behavior.
 //
-// Cache keys carry a t5 marker (bumped from the old t4 keys) so that on
-// the first Term-5 load every device throws away its stale Term-4
-// timetable/roster blob and re-fetches fresh. The token/PIN keys are a
-// SEPARATE namespace and are deliberately NOT bumped — nobody is forced
-// to re-enter a PIN just because the term rolled over.
-const CACHE_KEY_TT  = 'iimT5_cache_timetable';
-const CACHE_KEY_STU = 'iimT5_cache_students';
-const CACHE_KEY_CB  = 'iimT5_cache_coursebuffers';
+// Cache keys carry a t6 marker (bumped from the t5 keys) so that on the
+// first Term-6 load every device ignores its stale Term-5 timetable/roster
+// blob and renders only fresh T-6 data. The token/PIN keys are a SEPARATE
+// namespace and are deliberately NOT bumped — nobody is forced to re-enter
+// a PIN just because the term rolled over.
+const CACHE_KEY_TT  = 'iimT6_cache_timetable';
+const CACHE_KEY_STU = 'iimT6_cache_students';
+const CACHE_KEY_CB  = 'iimT6_cache_coursebuffers';
+
+// Frees the space the previous terms' blobs take on each device (the
+// roster alone is a few hundred KB). Best-effort, runs once per load.
+(function dropOldTermCaches() {
+  try {
+    ['iimT5_cache_timetable', 'iimT5_cache_students', 'iimT5_cache_coursebuffers']
+      .forEach(k => localStorage.removeItem(k));
+  } catch (e) { /* storage unavailable — nothing to clean */ }
+})();
+
+// Buffer keys are upper-cased here as well as on the backend, so a
+// mixed-case code (ConD, IntM, MarkA, LeOp) can never miss its buffer.
+function upperKeys(obj) {
+  const out = {};
+  for (const k in (obj || {})) out[String(k).toUpperCase()] = obj[k];
+  return out;
+}
 
 function setData(tt, stu, buffers) {
   dataVersion++;
   TT       = tt;
   STUDENTS = stu;
-  COURSE_BUFFERS = buffers || {};
+  COURSE_BUFFERS = upperKeys(buffers);
   ROLL_IDX = {};
   for (const [email, s] of Object.entries(STUDENTS)) {
     if (s.roll) ROLL_IDX[s.roll.toLowerCase()] = email;
@@ -1688,7 +1665,6 @@ function forceSignOutElsewhere() {
   currentUser  = null;
   currentToken = null;
   clearSessionMemory();
-  document.body.classList.remove('trek-mode');
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('login-input').value = '';
@@ -1813,7 +1789,6 @@ function handleLogout() {
   myAttendance = { records: {} };
   attendanceBannerDismissed = false;
   userTermEnd = null;
-  document.body.classList.remove('trek-mode');
   document.getElementById('attendance-banner').style.display = 'none';
   clearSessionMemory();
   document.getElementById('login-screen').style.display = 'flex';
@@ -1862,10 +1837,12 @@ function userHasSubject(cell) {
   });
 }
 
+// Full course name for a grid cell. Goes through getSessionBaseCode(), so
+// quiz/exam cells ("Q1-COND", "ET-IntM") resolve too. (The old version
+// chopped the last letter off the first word, which only worked by luck.)
 function getCourseName(cell) {
   if (!cell) return '';
-  const base = cell.split(/\s/)[0].replace(/[A-Z]$/i, '');
-  return COURSE_NAMES[base] || COURSE_NAMES[cell.split(/\s/)[0]] || '';
+  return courseName(getSessionBaseCode(cell));
 }
 
 function isQuiz(cell) { return cell && /^Q\d+[-]/i.test(cell); }
@@ -1887,44 +1864,23 @@ function getSessionBaseCode(cell) {
   return c.split(/\s+/)[0].toUpperCase();
 }
 
-// ─── BLOCK / HOP HELPERS ─────────────────────────────────────
-// Which block courses (HOP/VHMF/ELDM) is the logged-in student subscribed
-// to? Compares against the base code (strips any -A/-B suffix, though
-// block courses generally have none).
-function getUserBlockCourses() {
+// ─── FIELD-VISIT HELPERS ─────────────────────────────────────
+// Which field-visit courses (VHMF in T-6) is the logged-in student
+// subscribed to? Compares against the base code (strips any -A/-B suffix).
+function getUserFieldVisitCourses() {
   if (!currentUser) return [];
   const myCodes = new Set((currentUser.courses || [])
     .map(c => c.replace(/-([A-Z])$/i, '').toUpperCase()));
-  return BLOCK_COURSES.filter(code => myCodes.has(code));
+  return FIELD_VISIT_COURSES.filter(code => myCodes.has(code));
 }
 
-// Is a given dateKey inside a block's trek window (inclusive)?
-function isDateInBlockWindow(code, dateKeyStr) {
-  const win = BLOCK_WINDOWS[code];
-  if (!win) return false;
-  return dateKeyStr >= win.start && dateKeyStr <= win.end;
-}
-
-// Can this block be marked yet? (server enforces this too; this only keeps
-// the buttons from looking live before the trek starts.)
-function canMarkBlock(code) {
-  const win = BLOCK_WINDOWS[code];
-  if (!win || !win.markFrom) return true;
-  return dateKey(new Date()) >= win.markFrom;
-}
-
-// VHMF/ELDM have no known date range (unlike HOP, which has a fixed
-// BLOCK_WINDOWS entry) — so instead of guessing a window, this looks
-// directly at the real timetable: does the grid mention this course code
-// on this specific date, in any room/slot? If so, that's a genuine
-// field-visit day for that course; if not, there's nothing to show.
-//
-// Checks for the code as a whole word ANYWHERE in the cell, not just the
-// first token — a real T-5 cell reads "HOP / VHMF Course's field visit
-// (Udaipur)", i.e. one shared descriptive row for two different block
-// courses' students. Matching only the first word ("HOP") would silently
-// leave VHMF subscribers with nothing on that exact day.
-// Returns the matching {cell, room, slot} or null.
+// No assumed date range — this reads the real grid: is there a
+// field-visit cell mentioning this course code on this date? Both checks
+// matter: the code alone would also match VHMF's ordinary numbered
+// sessions ("VHMF 3"), and "field visit" alone could belong to another
+// course. Code is matched as a whole word anywhere in the cell (T-5's
+// shared "HOP / VHMF Course's field visit" cell is why it isn't just the
+// first word). Returns the matching {cell, room, slot} or null.
 function getFieldVisitSessionForDate(code, dateStr) {
   const day = TT[dateStr];
   if (!day) return null;
@@ -1932,7 +1888,21 @@ function getFieldVisitSessionForDate(code, dateStr) {
   for (const slot of SLOTS) {
     for (const [room, slots] of Object.entries(day)) {
       const cell = slots[slot.key];
-      if (cell && re.test(cell)) return { cell, room, slot };
+      if (cell && isFieldVisitCell(cell) && re.test(cell)) return { cell, room, slot };
+    }
+  }
+  return null;
+}
+
+// Same question for an arbitrary person (Scheduler / friend view): the
+// first of THEIR field-visit cells on that date, or null.
+function getPersonFieldVisitForDate(email, dateStr) {
+  const day = TT && TT[dateStr];
+  if (!day) return null;
+  for (const slot of SLOTS) {
+    for (const [room, slots] of Object.entries(day)) {
+      const cell = slots[slot.key];
+      if (cell && isFieldVisitCell(cell) && personHasSubject(email, cell)) return { cell, room, slot };
     }
   }
   return null;
@@ -1950,15 +1920,12 @@ function getUserSessions(dateStr) {
       const cell = slots[slot.key];
       if (!cell) continue;
       if (!userHasSubject(cell)) continue;
-      // Block/field-visit courses (HOP, VHMF, ELDM) never render as a
-      // regular timed class, no matter what the grid cell happens to say
-      // — they're surfaced separately by renderTodayBlockCards() instead
-      // (a persistent card for HOP; a no-time "field visit" notice for
-      // VHMF/ELDM on days the grid actually lists them). Without this,
-      // a cell like "HOP / VHMF Course's field visit (Udaipur)" shows up
-      // twice — once here with a fabricated 9:00am slot, once as the
-      // real block card — and the slot time it picks up isn't real.
-      if (BLOCK_COURSES.includes(getSessionBaseCode(cell))) continue;
+      // Field-visit cells ("VHMF Course's field Visit (Udaipur)") never
+      // render as a timed class or count toward attendance — the grid just
+      // parks the note in the 10:30 column, so the time would be made up.
+      // They're surfaced by renderTodayFieldVisitCards() instead. VHMF's
+      // real numbered sessions don't say "field visit" and pass through.
+      if (isFieldVisitCell(cell)) continue;
       const key = slot.key + '|' + cell;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -2040,71 +2007,23 @@ function updateTodayNavButtons() {
   if (next) next.disabled = curKey >= endKey;
 }
 
-// Renders the HOP/block trek card(s) shown on the Today tab during a
-// block's window. Only the logged-in user's own block subscriptions
-// appear, and only on dates inside the trek window — outside it, nothing
-// shows (block courses have no normal sessions). Present/Absent here
-// writes through markBlockAttendance; before markFrom the buttons are
-// greyed with an "opens" note (server rejects early marks regardless).
-// HOP has an actual attendance mechanic (one present/absent mark for the
-// whole trek), so it keeps its persistent card across the fixed 24 Oct –
-// 1 Nov window regardless of what any single day's grid cell says. VHMF/
-// ELDM have no attendance mechanic wired up yet (no confirmed dates), so
-// they're purely informational — surfaced only on the specific days the
-// real timetable happens to mention them, with no fabricated time.
-//
-// HOP takes priority: a HOP subscriber only ever sees the HOP card, never
-// a VHMF/ELDM field-visit notice too — the two are mutually exclusive in
-// practice (trek vs. field visit during the same block week).
-function renderTodayBlockCards() {
+// Field-visit notice(s) on the Today tab — VHMF's 2–4 Feb Udaipur visit in
+// T-6. Info only: no time, no Present/Absent, no buffer effect. Shows ONLY
+// for the student's own field-visit course(s), and only on days the real
+// grid lists a field-visit cell for it — no assumed date range.
+function renderTodayFieldVisitCards() {
   const host = document.getElementById('today-block-cards');
   if (!host) return;
   host.innerHTML = '';
   if (!currentUser) return;
 
   const key = dateKey(viewDate);
-  const myBlocks = getUserBlockCourses();
-  if (myBlocks.length === 0) return;
-
   let html = '';
-
-  if (myBlocks.includes('HOP')) {
-    const win = BLOCK_WINDOWS['HOP'];
-    if (win && isDateInBlockWindow('HOP', key)) {
-      const marked   = myAttendance.records['BLOCK|HOP'];
-      const markable = canMarkBlock('HOP');
-      const fullName = COURSE_NAMES['HOP'] || '';
-      const dis      = markable ? '' : 'disabled';
-
-      html = `<div class="trek-banner">🎉 Welcome to the best part of Term 5 — trek week!</div>
-      <div class="block-card ${markable ? '' : 'is-locked'}">
-        <div class="block-card-top">
-          <div class="block-card-name">HOP <span class="block-badge">block course</span></div>
-          <div class="block-card-dates">🏔 ${win.label}</div>
-        </div>
-        ${fullName ? `<div class="block-card-fullname">${fullName}</div>` : ''}
-        <div class="block-attend-row attend-row">
-          <button class="attend-btn attend-present ${marked==='present'?'active':''}" ${dis} onclick="markBlockAttendance('HOP','present',this)">✓ Present</button>
-          <button class="attend-btn attend-absent ${marked==='absent'?'active':''}" ${dis} onclick="markBlockAttendance('HOP','absent',this)">✕ Absent</button>
-        </div>
-        ${markable
-          ? `<div class="block-note">${win.blurb} · one present/absent mark for the whole block · no buffer.</div>`
-          : `<div class="block-locked-note">Marking opens ${win.label.split('–')[0].trim()} (${win.markFrom}).</div>`}
-      </div>`;
-    }
-    host.innerHTML = html;
-    return;
-  }
-
-  // Not a HOP subscriber — show ONLY the field-visit course(s) they're
-  // actually subscribed to, and only on days the real grid lists
-  // something for it. No assumed date range: if the sheet has nothing
-  // for this course today, nothing shows — same as any other free day.
-  for (const code of myBlocks) {
+  for (const code of getUserFieldVisitCourses()) {
     const session = getFieldVisitSessionForDate(code, key);
     if (!session) continue;
-    const fullName = COURSE_NAMES[code] || '';
-    html += `<div class="trek-banner">🎉 Welcome to the best part of Term 5 — field visit day!</div>
+    const fullName = courseName(code);
+    html += `<div class="trek-banner">🎉 Welcome to the best part of Term 6 — field visit day!</div>
     <div class="block-card is-info">
       <div class="block-card-top">
         <div class="block-card-name">${code} <span class="block-badge">field visit</span></div>
@@ -2114,21 +2033,7 @@ function renderTodayBlockCards() {
       <div class="block-locked-note">No fixed time listed — this isn't a regular class slot.</div>
     </div>`;
   }
-
   host.innerHTML = html;
-}
-
-// True only when the logged-in student has taken HOP AND the day
-// currently shown on the Today tab falls inside the trek window. Drives
-// the restrained gold treatment (topbar accent + Today-tab tint) — this
-// deliberately never fires for the VHMF/ELDM field-visit path, which
-// stays in its plain "informational" card styling.
-function isTrekWeekActive() {
-  if (!currentUser) return false;
-  const myCodes = new Set((currentUser.courses || [])
-    .map(c => c.replace(/-([A-Z])$/i, '').toUpperCase()));
-  if (!myCodes.has('HOP')) return false;
-  return isDateInBlockWindow('HOP', dateKey(viewDate));
 }
 
 function renderToday() {
@@ -2142,8 +2047,7 @@ function renderToday() {
     (isToday ? '<span class="today-badge">today</span>' : '');
 
   updateTodayNavButtons();
-  renderTodayBlockCards();
-  document.body.classList.toggle('trek-mode', isTrekWeekActive());
+  renderTodayFieldVisitCards();
 
   const quizzes = sessions.filter(s => isQuiz(s.cell));
   const exams   = sessions.filter(s => isExam(s.cell));
@@ -2161,9 +2065,9 @@ function renderToday() {
   const canMarkThisDay = key <= todayKey_;
 
   if (sessions.length === 0) {
-    // If there's a block card showing (trek week), an otherwise-empty day
-    // isn't really "empty" — suppress the empty-state so the trek card
-    // stands alone rather than sitting above a "no classes" message.
+    // If a field-visit notice is showing, an otherwise-empty day isn't
+    // really "empty" — suppress the empty-state so the notice stands alone
+    // rather than sitting above a "no classes" message.
     const hasBlockCard = document.getElementById('today-block-cards').innerHTML.trim() !== '';
     if (hasBlockCard) {
       container.innerHTML = '';
@@ -2230,8 +2134,8 @@ function getCurrentSlot() {
 // ─── ATTENDANCE TRACKER ───────────────────────────────────────
 // All of a user's PAST class sessions (excludes quizzes/exams and any
 // date after today), used both for the buffer math and for the "you have
-// unmarked classes" nudge. Block courses are excluded here — they're
-// marked once via markBlockAttendance, not per session.
+// unmarked classes" nudge. Field-visit cells never get here —
+// getUserSessions() already drops them.
 function getAllPastClassSessions() {
   if (!TT || !currentUser) return [];
   const todayKey = dateKey(new Date());
@@ -2295,53 +2199,6 @@ function markAttendance(dateStr, slotKey, code, status, btnEl) {
   });
 }
 
-// Whole-block present/absent (HOP). One record per block course, keyed
-// "BLOCK|CODE". Uses its own backend action (markBlockAttendance), which
-// enforces subscription + the marking window server-side. Optimistic,
-// same as per-session marking.
-function markBlockAttendance(code, status, btnEl) {
-  if (!currentUser) return;
-  if (!canMarkBlock(code)) { showToast('Marking for this block opens later.', true); return; }
-
-  const recordKey = 'BLOCK|' + code;
-  const prev = myAttendance.records[recordKey];
-  const next = (prev === status) ? undefined : status;
-
-  if (next === undefined) delete myAttendance.records[recordKey];
-  else myAttendance.records[recordKey] = next;
-  dataVersion++;
-
-  // Reflect on both buttons in the row (present + absent), not just the tapped one.
-  const row = btnEl ? btnEl.closest('.block-attend-row') : null;
-  if (row) {
-    const p = row.querySelector('.attend-present');
-    const a = row.querySelector('.attend-absent');
-    if (p) p.classList.toggle('active', next === 'present');
-    if (a) a.classList.toggle('active', next === 'absent');
-  }
-
-  sendAttendanceWrite({ action: 'markBlockAttendance', email: currentUser.email, token: currentToken,
-                        courseCode: code, status: next || 'clear' }, () => {
-    // rollback
-    if (prev === undefined) delete myAttendance.records[recordKey];
-    else myAttendance.records[recordKey] = prev;
-    dataVersion++;
-    if (row) {
-      const p = row.querySelector('.attend-present');
-      const a = row.querySelector('.attend-absent');
-      if (p) p.classList.toggle('active', prev === 'present');
-      if (a) a.classList.toggle('active', prev === 'absent');
-    }
-    // If the Attendance tab is open, redraw its HOP status card too.
-    const att = document.getElementById('tab-attendance');
-    if (att && att.style.display !== 'none') renderAttendanceTracker();
-  });
-
-  // Keep the Attendance tab's HOP card in sync when it's the visible tab.
-  const att = document.getElementById('tab-attendance');
-  if (att && att.style.display !== 'none') renderAttendanceTracker();
-}
-
 function setAttendButtonVisual(btnEl, status) {
   if (!btnEl) return;
   const row = btnEl.closest('.attend-row');
@@ -2352,7 +2209,7 @@ function setAttendButtonVisual(btnEl, status) {
   if (a) a.classList.toggle('active', status === 'absent');
 }
 
-// Fire-and-verify write helper shared by per-session and block marking.
+// Fire-and-verify write helper for attendance marks.
 // onFail runs (for rollback) on any non-success or network error.
 async function sendAttendanceWrite(payload, onFail) {
   try {
@@ -2402,8 +2259,7 @@ function goToEarliestUnmarked() {
 }
 
 // Renders one card per subscribed class course showing marked present /
-// absent / buffer-left, PLUS a status card for each subscribed block
-// course (HOP) that has no buffer — just present/absent for the block.
+// absent / buffer-left. (T-5's HOP block-status card is gone with HOP.)
 let attendanceRenderedVersion = -1;
 function renderAttendanceTracker() {
   const host = document.getElementById('attendance-tracker-list');
@@ -2425,35 +2281,9 @@ function renderAttendanceTracker() {
 
   let html = '';
 
-  // ── Block-course status cards (HOP) — shown first, above the buffer
-  // cards, since the trek is a distinct thing and has no buffer math. ──
-  for (const code of getUserBlockCourses()) {
-    const win = BLOCK_WINDOWS[code];
-    const marked = myAttendance.records['BLOCK|' + code];
-    const fullName = COURSE_NAMES[code] || '';
-    const statusTxt = marked === 'present' ? '✓ Marked present'
-                    : marked === 'absent'  ? '✕ Marked absent'
-                    : 'Not marked yet';
-    const cls = marked === 'present' ? 'buffer-ok'
-              : marked === 'absent'  ? 'buffer-out' : '';
-    html += `<div class="attendance-card ${cls}">
-      <div class="attendance-card-top">
-        <div>
-          <div class="attendance-card-name">${code} <span class="block-badge">block</span></div>
-          ${fullName ? `<div class="attendance-card-fullname">${fullName}</div>` : ''}
-        </div>
-        <div class="attendance-buffer-pill">${statusTxt}</div>
-      </div>
-      <div class="attendance-card-stats">
-        <span>${win ? win.label : 'block course'}</span>
-        <span>one mark for the whole block · no buffer</span>
-      </div>
-    </div>`;
-  }
-
-  // ── Regular per-course buffer cards ──
+  // ── Per-course buffer cards ──
   const codes = Object.keys(byCode).sort();
-  if (codes.length === 0 && getUserBlockCourses().length === 0) {
+  if (codes.length === 0) {
     host.innerHTML = `<div class="empty-state"><div class="empty-icon">🗓️</div><p>No past classes yet — attendance shows up here once your classes begin.</p></div>`;
     attendanceRenderedVersion = dataVersion;
     return;
@@ -2496,7 +2326,7 @@ function renderAttendanceTracker() {
 }
 
 function ensureCourseDisplayName(code) {
-  return COURSE_NAMES[code] || '';
+  return courseName(code);
 }
 
 // ─── FULL TERM VIEW ───────────────────────────────────────────
@@ -2519,7 +2349,7 @@ function ensureTermSubjectOptions() {
   for (const code of sorted) {
     const opt = document.createElement('option');
     opt.value = code;
-    const nm = COURSE_NAMES[code] || '';
+    const nm = courseName(code);
     opt.textContent = nm ? `${code} — ${nm}` : code;
     sel.appendChild(opt);
   }
@@ -2744,9 +2574,13 @@ function removeFinderPerson(email) {
 }
 
 // Does a given person have any session in a given slot on a given day?
+// On their own field-visit day (VHMF, 2–4 Feb) they're out of campus, so
+// they count as busy in EVERY slot — not just the 10:30 column the grid
+// happens to park the field-visit note in.
 function isPersonBusyInSlot(email, dateStr, slotKey) {
   const day = TT[dateStr];
   if (!day) return false;
+  if (getPersonFieldVisitForDate(email, dateStr)) return true;
   for (const [room, slots] of Object.entries(day)) {
     const cell = slots[slotKey];
     if (cell && personHasSubject(email, cell)) return true;
@@ -2933,6 +2767,7 @@ function getFriendSessions(email, dateStr) {
     for (const [room, slots] of Object.entries(day)) {
       const cell = slots[slot.key];
       if (!cell || !personHasSubject(email, cell)) continue;
+      if (isFieldVisitCell(cell)) continue; // shown as a no-time notice in renderFriendView(), not a timed card
       const k = slot.key + '|' + cell;
       if (seen.has(k)) continue;
       seen.add(k);
@@ -2961,12 +2796,23 @@ function renderFriendView() {
   const host = document.getElementById('friend-view-slots');
   const nowSlot = getCurrentSlot();
 
+  const fv = getPersonFieldVisitForDate(email, key);
+  const fvHtml = fv
+    ? `<div class="block-card is-info">
+        <div class="block-card-top">
+          <div class="block-card-name">${getSessionBaseCode(fv.cell)} <span class="block-badge">field visit</span></div>
+        </div>
+        <div class="block-note">${fv.cell} · 📍 ${fv.room}</div>
+        <div class="block-locked-note">No fixed time listed — this isn't a regular class slot.</div>
+      </div>`
+    : '';
+
   if (sessions.length === 0) {
-    host.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><p>No classes on this day for ${s.name.split(' ')[0]}</p></div>`;
+    host.innerHTML = fvHtml || `<div class="empty-state"><div class="empty-icon">📭</div><p>No classes on this day for ${s.name.split(' ')[0]}</p></div>`;
     return;
   }
 
-  host.innerHTML = sessions.map(sess => {
+  host.innerHTML = fvHtml + sessions.map(sess => {
     const quiz = isQuiz(sess.cell), exam = isExam(sess.cell);
     const isCurrent = isToday && sess.slot.key === nowSlot;
     const fullName = getCourseName(sess.cell);

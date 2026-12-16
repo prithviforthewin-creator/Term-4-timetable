@@ -227,6 +227,12 @@
   .tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
   .tab:hover:not(.active){color:var(--ink)}
   .tab:active{opacity:.55;transform:scale(.96)}
+  /* Phones: five tabs (Today · Full term · Scheduler · Attendance · Grades)
+     fit edge to edge without scrolling. Desktop is unchanged. */
+  @media(max-width:600px){
+    .tabs{padding:0 .35rem;gap:0;justify-content:space-between}
+    .tab{padding:.8rem .42rem;font-size:12.5px}
+  }
   .content{padding:1.75rem 1.5rem;max-width:860px;margin:0 auto}
 
   /* ════════════════════════════════════════════════════════════
@@ -608,6 +614,51 @@
     .topbar{padding:.85rem 1rem}
     .stats-row{gap:.6rem}
   }
+  /* ─── GRADES TAB (everything prefixed gr-, scoped to #tab-grades) ─── */
+  #tab-grades .gr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:var(--shadow-card)}
+  #tab-grades .gr-card:first-child{margin-top:0}
+  #tab-grades .gr-label{font-size:12px;color:var(--ink-muted)}
+  #tab-grades .gr-mono{font-family:var(--font-mono)}
+  #tab-grades .gr-cgpa-row,#tab-grades .gr-pct-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  #tab-grades .gr-cgpa{font-family:var(--font-mono);font-size:38px;font-weight:500;line-height:1.1}
+  #tab-grades .gr-pct{font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--accent-strong)}
+  #tab-grades .gr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  #tab-grades .gr-stat{background:var(--surface-2);border-radius:var(--radius-sm);padding:8px 10px}
+  #tab-grades .gr-stat .gr-v{font-family:var(--font-mono);font-size:16px}
+  #tab-grades .gr-pending{margin-top:10px;font-size:13px;color:var(--quiz)}
+  #tab-grades .gr-note{margin-top:10px;font-size:12px;color:var(--ink-faint);line-height:1.45}
+  #tab-grades details.gr-card{padding:0}
+  #tab-grades details.gr-card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px}
+  #tab-grades details.gr-card>summary::-webkit-details-marker{display:none}
+  #tab-grades details.gr-card>summary::after{content:"▾";color:var(--ink-faint);margin-left:6px;transition:transform .15s}
+  #tab-grades details.gr-card[open]>summary::after{transform:rotate(180deg)}
+  #tab-grades .gr-sum-title{font-size:15px;font-weight:500}
+  #tab-grades .gr-sum-meta{font-size:12px;color:var(--ink-muted);margin-left:auto;text-align:right}
+  #tab-grades .gr-list{padding:0 14px 8px}
+  #tab-grades .gr-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--border)}
+  #tab-grades .gr-info{flex:1;min-width:0}
+  #tab-grades .gr-code{font-size:13px;font-weight:500}
+  #tab-grades .gr-name{font-size:12px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tab-grades .gr-row.gr-off{opacity:.55}
+  #tab-grades .gr-tag{font-size:11px;color:var(--ink-faint);text-align:right}
+  #tab-grades .gr-gi{width:70px;height:34px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--ink);font-family:var(--font-mono);font-size:14px;padding:0 8px}
+  #tab-grades .gr-gi:focus{outline:none;border-color:var(--accent)}
+  #tab-grades .gr-gi.gr-bad{border-color:var(--exam)}
+  #tab-grades .gr-no{height:34px;font-size:12px;padding:0 9px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:transparent;color:var(--ink-muted);font-family:var(--font-body);cursor:pointer;white-space:nowrap}
+  #tab-grades .gr-no.gr-on{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-strong)}
+  #tab-grades .gr-status{font-size:11px;min-width:14px;color:var(--accent-strong)}
+  #tab-grades .gr-status.gr-err{color:var(--exam)}
+  #tab-grades .gr-hint{font-size:12px;color:var(--exam);padding:0 0 8px}
+  #tab-grades .gr-y1-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0 10px}
+  #tab-grades .gr-y1-grid label{display:block;font-size:12px;color:var(--ink-muted);margin-bottom:4px}
+  #tab-grades .gr-y1-grid .gr-gi{width:100%}
+  #tab-grades .gr-y1-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:13px}
+  #tab-grades .gr-y1-row .gr-gp{font-family:var(--font-mono);color:var(--ink-muted);white-space:nowrap}
+  #tab-grades .gr-msg{text-align:center;padding:40px 12px}
+  #tab-grades .gr-msg h3{font-family:var(--font-display);font-weight:500;font-size:19px;margin-bottom:8px}
+  #tab-grades .gr-msg p{color:var(--ink-muted);font-size:14px;margin-bottom:16px}
+  #tab-grades .gr-btn{height:38px;padding:0 16px;border-radius:var(--radius);background:var(--accent);color:var(--accent-on);border:none;font-weight:500;font-size:14px;font-family:var(--font-body);cursor:pointer}
+  #tab-grades .gr-hidden{display:none}
 </style>
 </head>
 <body>
@@ -704,6 +755,7 @@
     <div class="tab" id="tabbtn-term" onclick="switchTab('term',this)">Full term</div>
     <div class="tab" id="tabbtn-finder" onclick="switchTab('finder',this)">Scheduler</div>
     <div class="tab" id="tabbtn-attendance" onclick="switchTab('attendance',this)">Attendance</div>
+    <div class="tab" id="tabbtn-grades" onclick="switchTab('grades',this)">Grades</div>
   </div>
 
   <div id="attendance-banner" class="attendance-banner" style="display:none">
@@ -828,6 +880,52 @@
 <div id="tab-attendance" class="content" style="display:none">
   <div class="attendance-tracker-intro">Present/Absent is marked from each class's tile on the <strong>Today</strong> tab — this page just shows where you stand.</div>
   <div id="attendance-tracker-list"></div>
+</div>
+
+<div id="tab-grades" class="content" style="display:none">
+  <div id="gr-loading" class="gr-msg"><p>Loading your grades…</p></div>
+  <div id="gr-msg" class="gr-msg gr-hidden">
+    <h3 id="gr-msg-title"></h3>
+    <p id="gr-msg-text"></p>
+    <button id="gr-retry" class="gr-btn gr-hidden" type="button">Try again</button>
+  </div>
+  <div id="gr-body" class="gr-hidden">
+    <div class="gr-card">
+      <div class="gr-label">Overall CGPA</div>
+      <div class="gr-cgpa-row"><span id="gr-cgpa" class="gr-cgpa">—</span><span id="gr-cgpa-sub" class="gr-label"></span></div>
+      <div class="gr-pct-row"><span id="gr-cgpa-pct" class="gr-pct">—</span><span class="gr-label">indicative equivalent (PGP Handbook)</span></div>
+      <div class="gr-stats">
+        <div class="gr-stat"><div class="gr-label">Year 1</div><div id="gr-stat-y1" class="gr-v">—</div></div>
+        <div class="gr-stat"><div class="gr-label">PGP-II so far</div><div id="gr-stat-pgp2" class="gr-v">—</div></div>
+        <div class="gr-stat"><div class="gr-label">Term 4</div><div id="gr-stat-t4" class="gr-v">—</div></div>
+        <div class="gr-stat"><div class="gr-label">Term 5</div><div id="gr-stat-t5" class="gr-v">—</div></div>
+      </div>
+      <div id="gr-pending" class="gr-pending gr-hidden"></div>
+      <p class="gr-note">Workshop courses (graded Excellent/Good/Satisfactory/Poor) are left out of every average, the same way the official transcript does it. Courses marked Not out are left out until you enter their grade.</p>
+    </div>
+    <details id="gr-t5-card" class="gr-card" open>
+      <summary><span class="gr-sum-title">Term 5</span><span id="gr-t5-meta" class="gr-sum-meta"></span></summary>
+      <div id="gr-t5-list" class="gr-list"></div>
+    </details>
+    <details id="gr-t4-card" class="gr-card">
+      <summary><span class="gr-sum-title">Term 4</span><span id="gr-t4-meta" class="gr-sum-meta"></span></summary>
+      <div id="gr-t4-list" class="gr-list"></div>
+    </details>
+    <details id="gr-y1-card" class="gr-card">
+      <summary><span class="gr-sum-title">Year 1</span><span id="gr-y1-meta" class="gr-sum-meta"></span></summary>
+      <div class="gr-list">
+        <div id="gr-y1-manual" class="gr-hidden">
+          <p class="gr-note" style="margin:0 0 8px">You're not in the Year 1 transcript. Enter your Year 1 average and credits from your own transcript.</p>
+          <div class="gr-y1-grid">
+            <div><label for="gr-y1-avg">Year 1 average</label><input id="gr-y1-avg" class="gr-gi" inputmode="decimal" autocomplete="off" placeholder="3.11"></div>
+            <div><label for="gr-y1-cr">Year 1 credits (leave out workshop courses)</label><input id="gr-y1-cr" class="gr-gi" inputmode="decimal" autocomplete="off" placeholder="85"></div>
+          </div>
+          <div class="gr-row" style="border-top:none;padding-top:0"><span id="gr-y1-hint" class="gr-hint" style="flex:1;padding:0"></span><span id="gr-y1-status" class="gr-status"></span></div>
+        </div>
+        <div id="gr-y1-transcript"></div>
+      </div>
+    </details>
+  </div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -1267,6 +1365,7 @@ function clearSessionMemory() {
   try {
     localStorage.removeItem(LS_LAST_USER);
   } catch(e) {}
+  try { GradesTab.reset(); } catch(e) {} // forget this phone's cached grades too
 }
 
 // ─── PIN AUTH (frontend) ──────────────────────────────────────
@@ -2447,7 +2546,7 @@ function toggleTermClashFilter() {
 
 // ─── TABS ─────────────────────────────────────────────────────
 function switchTab(name, btn) {
-  ['today','term','finder','attendance'].forEach(t => {
+  ['today','term','finder','attendance','grades'].forEach(t => {
     const tab = document.getElementById('tab-' + t);
     if (tab) tab.style.display = (t === name) ? 'block' : 'none';
   });
@@ -2458,6 +2557,7 @@ function switchTab(name, btn) {
   if (name === 'term'      && termRenderedVersion       !== dataVersion) renderTerm();
   if (name === 'finder')    renderFinder();
   if (name === 'attendance' && attendanceRenderedVersion !== dataVersion) renderAttendanceTracker();
+  if (name === 'grades')    GradesTab.open();
 }
 
 // Jump the Full Term calendar to a specific date: open that day, scroll to
@@ -2838,6 +2938,326 @@ function renderFriendView() {
 
 // ─── BOOT ─────────────────────────────────────────────────────
 loadData();
+
+// ==GRADES_TAB_START==
+// ════════════════════════════════════════════════════════════
+// GRADES TAB — CGPA calculator (Year 1 + Terms 4 and 5)
+// Backend: Grades.gs in this same Apps Script project (actions
+// getMyGrades / saveGrade / saveYear1Manual). Uses PGPilot's own login
+// (currentUser / currentToken) and postAction(). Everything lives inside
+// this one object so no name here can clash with the rest of the page.
+// ════════════════════════════════════════════════════════════
+const GradesTab = (function () {
+// ==GRADES_MATH_START==
+  // Pure maths: no DOM, no network. Extracted and unit-tested in Node
+  // (web/test/math.test.js) exactly as it ships.
+  var GRADE_MAX = 4.33;
+  
+  function checkGrade(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '' || s.toLowerCase() === 'notout') return { ok: true, value: 'notout' };
+    if (s.indexOf(',') !== -1) return { ok: false, error: 'use_decimal_point' };
+    if (!/^\d(\.\d{1,3})?$/.test(s)) return { ok: false, error: 'invalid_grade' };
+    var x = Number(s);
+    if (x < 0 || x > GRADE_MAX) return { ok: false, error: 'invalid_grade' };
+    return { ok: true, value: x };
+  }
+  
+  // One term: only graded courses with known credits and a number entered count.
+  function termSummary(courses, entries, termKey) {
+    var out = { avg: null, gradedCredits: 0, weightedSum: 0, pendingCredits: 0 };
+    if (!courses) return out;
+    courses.forEach(function (c) {
+      if (c.workshop || c.credits === null || c.credits === undefined) return;
+      var e = entries[termKey + '|' + c.base];
+      if (e && typeof e.v === 'number') {
+        out.gradedCredits += c.credits;
+        out.weightedSum += c.credits * e.v;
+      } else {
+        out.pendingCredits += c.credits;
+      }
+    });
+    if (out.gradedCredits > 0) out.avg = out.weightedSum / out.gradedCredits;
+    return out;
+  }
+  
+  // Year 1: the transcript row when there is one, else what the student typed.
+  function year1Summary(year1, entries) {
+    if (year1 && year1.found) {
+      return { avg: year1.printedAverage, gradedCredits: year1.gradedCredits, weightedSum: year1.weightedSum, source: 'transcript' };
+    }
+    var m = entries.Y1MANUAL && entries.Y1MANUAL.v;
+    if (m && m.credits > 0) {
+      return { avg: m.avg, gradedCredits: m.credits, weightedSum: m.avg * m.credits, source: 'manual' };
+    }
+    return { avg: null, gradedCredits: 0, weightedSum: 0, source: 'missing' };
+  }
+  
+  // Pools credit-weighted sums: never an average of averages.
+  function overallSummary(y1, t4, t5) {
+    var pCr = t4.gradedCredits + t5.gradedCredits;
+    var pWs = t4.weightedSum + t5.weightedSum;
+    var aCr = pCr + y1.gradedCredits;
+    var aWs = pWs + y1.weightedSum;
+    return { cgpa: aCr > 0 ? aWs / aCr : null, pgp2: pCr > 0 ? pWs / pCr : null };
+  }
+  
+  // Indicative percentage equivalent of a CGPA, from the IIM Indore PGP
+  // Handbook 2025-26, Appendix 4. The handbook gives no rule below 1.0.
+  function cgpaToPercent(cgpa) {
+    if (cgpa === null || cgpa === undefined || !isFinite(cgpa) || cgpa < 1.0) return null;
+    var pct;
+    if (cgpa >= 3.5) pct = 91 + (cgpa - 3.5) * 10.8434;
+    else if (cgpa >= 2.3) pct = 60 + (cgpa - 2.3) * 25.8334;
+    else if (cgpa >= 2.0) pct = 50 + (cgpa - 2.0) * 33.3334;
+    else pct = 20 + (cgpa - 1.0) * 30;
+    return Math.min(pct, 100);
+  }
+  
+  function fmtPct(x) {
+    return x === null || x === undefined ? '—' : fmt2(x) + '%';
+  }
+  
+  // The percentage is worked out from the CGPA exactly as displayed, so a
+  // student applying the handbook formula to the number on screen gets the same.
+  function displayPercent(cgpa) {
+    if (cgpa === null || cgpa === undefined || !isFinite(cgpa)) return '—';
+    return fmtPct(cgpaToPercent(Number(fmt2(cgpa))));
+  }
+  
+  function fmt2(x) {
+    if (x === null || x === undefined || !isFinite(x)) return '—';
+    return (Math.round((x + 1e-9) * 100) / 100).toFixed(2);
+  }
+// ==GRADES_MATH_END==
+
+  const CACHE_PREFIX = 'grades_cache_';
+  const SAVE_DELAY_MS = 600;
+  const RETRY_DELAY_MS = 5000;
+  const MAX_RETRIES = 3;
+  const HINTS = {
+    use_decimal_point: 'Use a decimal point, like 3.45',
+    invalid_grade: 'Enter a grade point from 0 to 4.33, up to 3 decimals',
+    invalid_average: 'Enter your Year 1 average, from 0 to 4.33',
+    invalid_credits: 'Enter credits as a whole number or .5, up to 120',
+  };
+
+  let DATA = null, loadedFor = null, loading = false, wired = false;
+  const timers = {}, retries = {};
+
+  function gr$(id) { return document.getElementById(id); }
+  function show(id, on) { gr$(id).classList.toggle('gr-hidden', !on); }
+  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function cacheKey() { return CACHE_PREFIX + (currentUser ? currentUser.email : ''); }
+  function writeCache() { try { localStorage.setItem(cacheKey(), JSON.stringify(DATA)); } catch (e) {} }
+
+  function message(kind) {
+    const copy = {
+      unreachable: ["Couldn't load your grades", 'Check your connection and try again.'],
+      roster: ["You're not on the Term 4 or Term 5 rosters", 'Grades lists the courses from the official Course Matrix of each term.'],
+      off: ["Grades isn't switched on yet", 'The grades service is still being set up. Try again later.'],
+    }[kind];
+    gr$('gr-msg-title').textContent = copy[0];
+    gr$('gr-msg-text').textContent = copy[1];
+    show('gr-retry', kind !== 'roster');
+    show('gr-msg', true); show('gr-body', false); show('gr-loading', false);
+  }
+
+  function post(payload) {
+    return postAction(Object.assign({ email: currentUser.email, token: currentToken }, payload));
+  }
+
+  // ─── RENDER ───────────────────────────────────────────────
+  function termMeta(courses, s, termKey) {
+    if (!courses) return 'Not on roster';
+    const graded = courses.filter(function (c) { return !c.workshop && c.credits !== null; });
+    const entered = graded.filter(function (c) { const v = DATA.entries[termKey + '|' + c.base]; return v && typeof v.v === 'number'; }).length;
+    return entered + ' of ' + graded.length + ' entered · ' + fmt2(s.avg);
+  }
+
+  function renderSummary() {
+    const e = DATA.entries;
+    const y1 = year1Summary(DATA.year1, e);
+    const t4 = termSummary(DATA.t4, e, 'T4');
+    const t5 = termSummary(DATA.t5, e, 'T5');
+    const o = overallSummary(y1, t4, t5);
+    gr$('gr-cgpa').textContent = fmt2(o.cgpa);
+    gr$('gr-cgpa-pct').textContent = displayPercent(o.cgpa);
+    gr$('gr-cgpa-sub').textContent = y1.source === 'missing' ? 'Terms 4 and 5 only' : 'Year 1 + Terms 4 and 5';
+    gr$('gr-stat-y1').textContent = fmt2(y1.avg);
+    gr$('gr-stat-pgp2').textContent = fmt2(o.pgp2);
+    gr$('gr-stat-t4').textContent = DATA.t4 ? fmt2(t4.avg) : 'Not on roster';
+    gr$('gr-stat-t5').textContent = DATA.t5 ? fmt2(t5.avg) : 'Not on roster';
+    const pend = t4.pendingCredits + t5.pendingCredits;
+    const bits = [];
+    if (pend > 0) bits.push(pend + (pend === 1 ? ' credit' : ' credits') + ' not out yet');
+    if (y1.source === 'missing') bits.push('Year 1 not entered');
+    gr$('gr-pending').textContent = bits.join(' · ');
+    show('gr-pending', bits.length > 0);
+    gr$('gr-t4-meta').textContent = termMeta(DATA.t4, t4, 'T4');
+    gr$('gr-t5-meta').textContent = termMeta(DATA.t5, t5, 'T5');
+    gr$('gr-y1-meta').textContent = y1.source === 'transcript' ? 'From transcript · ' + fmt2(y1.avg)
+      : y1.source === 'manual' ? 'Entered by you · ' + fmt2(y1.avg) : 'Not entered';
+  }
+
+  function renderTermList(termKey) {
+    const courses = DATA[termKey.toLowerCase()];
+    const list = gr$('gr-' + termKey.toLowerCase() + '-list');
+    list.innerHTML = '';
+    if (!courses) { list.appendChild(el('p', 'gr-note', "You're not on this term's Course Matrix.")); return; }
+    if (!courses.length) { list.appendChild(el('p', 'gr-note', 'No courses listed for you this term.')); return; }
+    courses.forEach(function (c) {
+      const key = termKey + '|' + c.base;
+      const wrap = el('div');
+      const row = el('div', 'gr-row');
+      const info = el('div', 'gr-info');
+      info.appendChild(el('div', 'gr-code', c.base + (c.credits !== null ? ' · ' + c.credits + ' cr' : '')));
+      info.appendChild(el('div', 'gr-name', c.name || c.code));
+      row.appendChild(info);
+      if (c.workshop || c.credits === null) {
+        row.classList.add('gr-off');
+        row.appendChild(el('span', 'gr-tag', c.workshop ? 'Workshop · not counted' : 'Credits unknown · not counted'));
+        wrap.appendChild(row); list.appendChild(wrap); return;
+      }
+      const cur = DATA.entries[key];
+      const input = el('input', 'gr-gi');
+      input.inputMode = 'decimal'; input.autocomplete = 'off'; input.placeholder = '—';
+      input.setAttribute('aria-label', c.base + ' grade point');
+      input.value = cur && typeof cur.v === 'number' ? String(cur.v) : '';
+      const btn = el('button', 'gr-no', 'Not out'); btn.type = 'button';
+      const status = el('span', 'gr-status');
+      const hint = el('div', 'gr-hint gr-hidden');
+      function notOutLook(on) { btn.classList.toggle('gr-on', on); }
+      notOutLook(!(cur && typeof cur.v === 'number'));
+      input.addEventListener('input', function () {
+        const chk = checkGrade(input.value);
+        if (!chk.ok) {
+          input.classList.add('gr-bad'); hint.textContent = HINTS[chk.error]; hint.classList.remove('gr-hidden');
+          status.textContent = ''; clearTimeout(timers[key]); return;
+        }
+        input.classList.remove('gr-bad'); hint.classList.add('gr-hidden'); notOutLook(chk.value === 'notout');
+        queueSave(key, { action: 'saveGrade', term: termKey, code: c.base, value: chk.value }, chk.value, status);
+      });
+      btn.addEventListener('click', function () {
+        input.value = ''; input.classList.remove('gr-bad'); hint.classList.add('gr-hidden'); notOutLook(true);
+        queueSave(key, { action: 'saveGrade', term: termKey, code: c.base, value: 'notout' }, 'notout', status);
+      });
+      row.appendChild(input); row.appendChild(btn); row.appendChild(status);
+      wrap.appendChild(row); wrap.appendChild(hint); list.appendChild(wrap);
+    });
+  }
+
+  function renderYear1() {
+    const y = DATA.year1 || { found: false };
+    const box = gr$('gr-y1-transcript');
+    box.innerHTML = '';
+    show('gr-y1-manual', !y.found);
+    if (y.found) {
+      (y.courses || []).forEach(function (c) {
+        const r = el('div', 'gr-y1-row');
+        r.appendChild(el('span', '', c.n + ' · ' + c.c + ' cr'));
+        r.appendChild(el('span', 'gr-gp', c.gp === null ? c.g + ' · not counted' : c.gp.toFixed(3) + ' · ' + c.g));
+        box.appendChild(r);
+      });
+      return;
+    }
+    gr$('gr-y1-card').open = true;
+    const m = DATA.entries.Y1MANUAL && DATA.entries.Y1MANUAL.v;
+    gr$('gr-y1-avg').value = m ? String(m.avg) : '';
+    gr$('gr-y1-cr').value = m ? String(m.credits) : '';
+  }
+
+  function onYear1Input() {
+    const a = gr$('gr-y1-avg').value.trim(), c = gr$('gr-y1-cr').value.trim();
+    const hint = gr$('gr-y1-hint');
+    if (a === '' && c === '') { hint.textContent = ''; queueSave('Y1MANUAL', { action: 'saveYear1Manual', average: '', credits: '' }, null, gr$('gr-y1-status')); return; }
+    const g = checkGrade(a);
+    if (a === '' || !g.ok || g.value === 'notout') { hint.textContent = HINTS.invalid_average; return; }
+    if (!/^\d{1,3}(\.[05])?$/.test(c) || Number(c) <= 0 || Number(c) > 120) { hint.textContent = c === '' ? '' : HINTS.invalid_credits; return; }
+    hint.textContent = '';
+    queueSave('Y1MANUAL', { action: 'saveYear1Manual', average: a, credits: c }, { avg: g.value, credits: Number(c) }, gr$('gr-y1-status'));
+  }
+
+  function renderAll() {
+    renderTermList('T5'); renderTermList('T4'); renderYear1(); renderSummary();
+    show('gr-loading', false); show('gr-msg', false); show('gr-body', true);
+  }
+
+  // ─── SAVING ───────────────────────────────────────────────
+  // The totals update at once; the save follows after a short pause.
+  // Every save carries the time it was made, so a slow request can never
+  // overwrite a newer one on the server.
+  function queueSave(key, payload, localValue, statusEl) {
+    const at = Date.now();
+    DATA.entries[key] = { v: localValue, at: at };
+    renderSummary();
+    statusEl.textContent = '…'; statusEl.classList.remove('gr-err');
+    clearTimeout(timers[key]); retries[key] = 0;
+    timers[key] = setTimeout(function () { sendSave(key, Object.assign({ at: at }, payload), statusEl); }, SAVE_DELAY_MS);
+  }
+
+  async function sendSave(key, payload, statusEl) {
+    if (!currentUser || !currentToken) return;
+    try {
+      const r = await post(payload);
+      if (DATA.entries[key] && DATA.entries[key].at !== payload.at) return; // a newer change is on its way
+      if (r && r.success) { statusEl.textContent = '✓'; writeCache(); return; }
+      if (r && (r.error === 'invalid_token' || r.error === 'missing_auth')) { forceSignOutElsewhere(); return; }
+      if (r && HINTS[r.error]) { statusEl.textContent = '!'; statusEl.classList.add('gr-err'); return; }
+      throw new Error(r && r.error ? r.error : 'save_failed');
+    } catch (e) {
+      if (DATA.entries[key] && DATA.entries[key].at !== payload.at) return;
+      statusEl.textContent = 'Not saved'; statusEl.classList.add('gr-err');
+      if ((retries[key] = (retries[key] || 0) + 1) <= MAX_RETRIES) {
+        timers[key] = setTimeout(function () { sendSave(key, payload, statusEl); }, RETRY_DELAY_MS);
+      }
+    }
+  }
+
+  // ─── OPEN / RESET ─────────────────────────────────────────
+  function wire() {
+    if (wired) return;
+    wired = true;
+    gr$('gr-y1-avg').addEventListener('input', onYear1Input);
+    gr$('gr-y1-cr').addEventListener('input', onYear1Input);
+    gr$('gr-retry').addEventListener('click', function () { loadedFor = null; open(); });
+  }
+
+  async function open() {
+    wire();
+    if (!currentUser || !currentToken) return;
+    if (loadedFor === currentUser.email || loading) return;
+    loading = true;
+    let fromCache = false;
+    try {
+      const c = JSON.parse(localStorage.getItem(cacheKey()) || 'null');
+      if (c && c.entries) { DATA = c; renderAll(); fromCache = true; }
+    } catch (e) {}
+    if (!fromCache) { show('gr-loading', true); show('gr-msg', false); show('gr-body', false); }
+    try {
+      const r = await post({ action: 'getMyGrades' });
+      if (r.success) { DATA = r; if (!DATA.entries) DATA.entries = {}; writeCache(); renderAll(); loadedFor = currentUser.email; return; }
+      if (r.error === 'invalid_token' || r.error === 'missing_auth') { forceSignOutElsewhere(); return; }
+      if (r.error === 'not_on_roster') { message('roster'); return; }
+      if (r.error === 'unknown_action') { if (!fromCache) message('off'); return; }
+      if (!fromCache) message('unreachable');
+    } catch (e) {
+      if (!fromCache) message('unreachable');
+    } finally {
+      loading = false;
+    }
+  }
+
+  // Sign-out: forget this phone's cached grades and anything on screen.
+  function reset() {
+    try { if (currentUser) localStorage.removeItem(CACHE_PREFIX + currentUser.email); } catch (e) {}
+    DATA = null; loadedFor = null;
+    Object.keys(timers).forEach(function (k) { clearTimeout(timers[k]); });
+  }
+
+  return { open: open, reset: reset };
+})();
+// ==GRADES_TAB_END==
 </script>
 </body>
 </html>
